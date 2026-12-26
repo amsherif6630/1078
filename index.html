@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123b35"><meta name="description" content="برنامج إدارة مالية العمارة والشقق والتحصيلات والمصروفات">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+  <title>إدارة العمارة</title>
+</head>
+<body>
+<header class="topbar"><div><div class="brand-mark">⌂</div></div><div class="brand"><h1>إدارة العمارة</h1><p>النظام المالي وإدارة الشقق</p></div><button id="backupBtn" class="top-action" title="نسخة احتياطية">⇧ <span>نسخة احتياطية</span></button></header>
+<nav class="nav" aria-label="القائمة الرئيسية">
+ <button class="nav-btn active" data-page="dashboard">▦ <span>الرئيسية</span></button>
+ <button class="nav-btn" data-page="apartments">⌂ <span>الشقق</span></button>
+ <button class="nav-btn" data-page="payments">＋ <span>التحصيلات</span></button>
+ <button class="nav-btn" data-page="expenses">− <span>المصروفات</span></button>
+ <button class="nav-btn" data-page="reports">▤ <span>التقارير</span></button>
+ <button class="nav-btn" data-page="settings">⚙ <span>الإعدادات</span></button>
+</nav>
+<main>
+<section id="page-dashboard" class="page active">
+ <div class="page-heading"><div><h2>لوحة التحكم</h2><p id="todayLabel" class="muted"></p></div><button class="primary" id="quickPayment">＋ تسجيل تحصيل</button></div>
+ <div class="stats-grid">
+  <article class="stat-card"><span>رصيد الخزينة الحالي</span><strong id="cashBalance">0 ج.م</strong><small>الرصيد الافتتاحي + التحصيلات − المصروفات</small></article>
+  <article class="stat-card"><span>إجمالي التحصيلات</span><strong id="totalPayments">0 ج.م</strong><small>كل الحركات المسجلة</small></article>
+  <article class="stat-card"><span>إجمالي المصروفات</span><strong id="totalExpenses">0 ج.م</strong><small>كل المصروفات المسجلة</small></article>
+  <article class="stat-card"><span>الشقق النشطة</span><strong id="apartmentsCount">0</strong><small>عدد الشقق المسجلة</small></article>
+ </div>
+ <div class="section-head"><h3>ملخص حالة الشقق</h3><button class="text-btn" data-goto="apartments">إدارة الشقق ←</button></div>
+ <div class="table-wrap"><table><thead><tr><th>الشقة</th><th>الصيانة الشهرية</th><th>حالة الشهر الحالي</th><th>الرصيد</th><th></th></tr></thead><tbody id="dashboardApartments"></tbody></table></div>
+ <div class="section-head"><h3>آخر الحركات</h3></div><div id="recentActivity" class="activity-list"></div>
+</section>
+<section id="page-apartments" class="page">
+ <div class="page-heading"><div><h2>إدارة الشقق</h2><p class="muted">أضف الشقق وعدّل بياناتها وقيمة الصيانة الخاصة بها.</p></div><button class="primary" id="addApartment">＋ إضافة شقة</button></div>
+ <div class="toolbar"><input id="apartmentSearch" placeholder="ابحث باسم الشقة أو المالك"><span id="apartmentCountLabel" class="muted"></span></div>
+ <div id="apartmentsGrid" class="apartment-grid"></div>
+</section>
+<section id="page-payments" class="page">
+ <div class="page-heading"><div><h2>التحصيلات</h2><p class="muted">سجّل السداد لشهر واحد أو عدة شهور مقدمًا.</p></div><button class="primary" id="addPayment">＋ تسجيل تحصيل</button></div>
+ <div class="toolbar"><select id="paymentYear"></select><select id="paymentApartmentFilter"><option value="">كل الشقق</option></select></div>
+ <div class="table-wrap"><table><thead><tr><th>التاريخ والوقت</th><th>الشقة</th><th>المبلغ</th><th>عن الشهور</th><th>ملاحظات</th><th></th></tr></thead><tbody id="paymentsTable"></tbody></table></div>
+</section>
+<section id="page-expenses" class="page">
+ <div class="page-heading"><div><h2>المصروفات</h2><p class="muted">سجّل مصروفات العمارة واحتفظ بتفاصيلها.</p></div><button class="primary" id="addExpense">＋ إضافة مصروف</button></div>
+ <div class="toolbar"><select id="expenseYear"></select><select id="expenseCategoryFilter"><option value="">كل البنود</option><option>نظافة</option><option>كهرباء</option><option>أسانسير</option><option>صيانة</option><option>أخرى</option></select></div>
+ <div class="table-wrap"><table><thead><tr><th>التاريخ والوقت</th><th>البند</th><th>المبلغ</th><th>التفاصيل</th><th></th></tr></thead><tbody id="expensesTable"></tbody></table></div>
+</section>
+<section id="page-reports" class="page">
+ <div class="page-heading"><div><h2>التقارير وكشوف الحساب</h2><p class="muted">تقارير شهرية وسنوية وكشف حساب مستقل لكل شقة.</p></div><button class="secondary" id="printReport">طباعة / PDF</button></div>
+ <div class="report-filters"><label>نوع التقرير<select id="reportType"><option value="annual">ملخص سنوي</option><option value="monthly">ملخص شهري</option><option value="apartment">كشف حساب شقة</option></select></label><label>السنة<select id="reportYear"></select></label><label id="monthFilterLabel">الشهر<select id="reportMonth"></select></label><label id="reportApartmentLabel" class="hidden">الشقة<select id="reportApartment"></select></label><button class="primary" id="runReport">عرض التقرير</button></div>
+ <div id="reportOutput" class="report-output"><div class="empty-state">اختر نوع التقرير والفترة ثم اضغط «عرض التقرير».</div></div>
+</section>
+<section id="page-settings" class="page">
+ <div class="page-heading"><div><h2>الإعدادات والأمان</h2><p class="muted">إدارة الرصيد الافتتاحي والنسخ الاحتياطية.</p></div></div>
+ <div class="settings-grid">
+  <article class="panel"><h3>الرصيد الافتتاحي للعمارة</h3><p class="muted">رصيد الخزينة المرحّل من سنوات سابقة. أدخل الرصيد مرة واحدة أو عدّله.</p><label>الرصيد الافتتاحي (جنيه)<input id="openingBalanceInput" type="number" step="0.01"></label><button class="primary" id="saveOpeningBalance">حفظ الرصيد</button></article>
+  <article class="panel"><h3>النسخ الاحتياطي والاستعادة</h3><p class="muted">احتفظ بملف نسخة احتياطية خارج الهاتف بانتظام. يتضمن الملف الشقق والحركات والأرصدة.</p><button class="primary" id="exportBackup">تنزيل نسخة احتياطية</button><label class="file-label">استعادة نسخة احتياطية<input id="restoreFile" type="file" accept="application/json,.json"></label><p class="warning">الاستعادة تستبدل البيانات الحالية بالبيانات الموجودة في الملف. صدّر نسخة من بياناتك الحالية أولًا.</p></article>
+  <article class="panel"><h3>بيانات التخزين</h3><div class="storage-row"><span>نوع قاعدة البيانات</span><b>IndexedDB محلية</b></div><div class="storage-row"><span>حالة التطبيق</span><b id="storageStatus">جارٍ الفحص…</b></div><p class="muted">البيانات لا تُرسل إلى GitHub أو Netlify. مسح بيانات Safari أو حذف بيانات الموقع قد يؤدي إلى فقدها إذا لم تكن لديك نسخة احتياطية.</p></article>
+ </div>
+</section>
+</main>
+<div id="modalHost"></div><div id="toast" class="toast" role="status"></div>
+<footer>إدارة العمارة · البيانات محفوظة على هذا الجهاز</footer>
+<script src="app.js"></script>
+</body></html>
